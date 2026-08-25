@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: sapphire-business-onboarding-service
+  
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/sapphire
+    username: admin
+    password: admin123
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      connection-timeout: 30000
+  
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          batch_size: 20
+        order_inserts: true
+        order_updates: true
+  
+
+# Server Configuration
+server:
+  port: 8086
+  servlet:
+    context-path: /business-onboarding
+
+# Temporal Configuration
+temporal:
+  server:
+    host: localhost
+    port: 7233
+  namespace: sapphire-dev
+  task-queue: partner-onboarding-queue
+
+# Partner Service Configuration
+partner-service:
+  base-url: http://localhost:8085/sapphire-wellness-partner-service
+  embedding-service-url: http://localhost:8093/sapphire-embedding-service/api/v1/embeddings/generate
+
+# Logging Configuration
+logging:
+  level:
+    root: INFO
+    com.sapphire.partner: DEBUG
+    io.temporal: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Actuator Configuration
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+# Made with Bob
